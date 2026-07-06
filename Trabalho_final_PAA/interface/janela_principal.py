@@ -15,7 +15,7 @@ from algoritmos.metaheuristica.grasp import grasp
 from algoritmos.utils.cobertura import cobertura_detalhada
 from interface.visualizacao_3d import abrir_visualizacao_3d
 
-# ── Paleta ──────────────────────────────────────────────────
+#  Paleta 
 COR_BG       = "#f0f2f5"
 COR_PAINEL   = "#dde1e7"
 COR_AZUL     = "#0d6efd"
@@ -61,7 +61,7 @@ class JanelaPrincipal:
         self.conjunto_guloso     = None
         self.conjunto_heuristica = None
         self.conjunto_grasp      = None
-        self._ultimo_conjunto    = None   # para re-render sem re-calcular
+        self._ultimo_conjunto    = None   # para renderizar sem necesitar re-calcular
 
         self.var_tipo_ambiente = tk.StringVar(value="Personalizado")
         self.var_alcance       = tk.StringVar(value="15")
@@ -115,7 +115,7 @@ class JanelaPrincipal:
 
         fc = self._frame_ctrl  # alias
 
-        # ── Cenario ──────────────────────────────────────
+        # Cenario 
         self._secao(fc, "Cenario")
         for tipo in TIPOS_AMBIENTE:
             tk.Radiobutton(
@@ -128,7 +128,7 @@ class JanelaPrincipal:
                 font=("Arial", 9),
             ).pack(anchor="w", padx=4)
 
-        # ── Alcance ───────────────────────────────────────
+        # Alcance 
         self._secao(fc, "Alcance do Roteador (m)")
         tk.Entry(fc, textvariable=self.var_alcance,
                  font=("Arial", 10)).pack(fill="x", padx=4, pady=(0, 2))
@@ -149,7 +149,7 @@ class JanelaPrincipal:
         #  Criar ambiente 
         self._secao(fc, "Criar Ambiente")
 
-        # Dropdown de tipo
+        # Definição de tipo
         tipo_frame = tk.Frame(fc, bg=COR_PAINEL)
         tipo_frame.pack(fill="x", padx=4, pady=(0, 4))
         self.combo_tipo_area = ttk.Combobox(
@@ -171,7 +171,7 @@ class JanelaPrincipal:
             pady=4
         ).pack(fill="x", padx=4, pady=2)
 
-        # ── Acoes do grafo ────────────────────────────────
+        # Ações do grafo 
         self._secao(fc, "Grafo")
         tk.Button(fc, text="Converter para Grafo",
                   command=self._gerar_grafo,
@@ -179,7 +179,7 @@ class JanelaPrincipal:
                   font=("Arial", 9, "bold"), relief="flat", cursor="hand2",
                   pady=4).pack(fill="x", padx=4, pady=2)
 
-        # ── Utilitarios ───────────────────────────────────
+        # Utilitarios 
         self._secao(fc, "Utilitarios")
         tk.Button(fc, text="Ver Ambiente em 3D",
                   command=self._abrir_3d,
@@ -193,8 +193,7 @@ class JanelaPrincipal:
                   pady=3).pack(fill="x", padx=4, pady=2)
 
    
-    # PAINEL CENTRAL — GRAFO
-    
+    # PAINEL CENTRAL — GRAFO   
 
     def _painel_central(self):
         f = self.frame_centro
@@ -250,7 +249,7 @@ class JanelaPrincipal:
 
         n = G.number_of_nodes()
 
-        # ── Layout ────────────────────────────────────────────
+        #  Layout 
         # Kamada-Kawai para grafos conectados; spring para os demais
         escala = 3.8 if n <= 20 else 5.2
         espacamento = 12/ max(n ** 0.5, 1)
@@ -333,7 +332,7 @@ class JanelaPrincipal:
 
         #Arestas
 
-        # Pesos das arestas (dist efetiva em metros) 
+        # Pesos das arestas (distancia efetiva em metros) 
         if n <= 18:
             edge_labels = {(u, v): str(p) + "m"
                            for u, v, p in self.grafo_atual.arestas()}
@@ -363,8 +362,7 @@ class JanelaPrincipal:
         plt.close(fig)
 
     
-    # PAINEL - RESULTADOS
-   
+    # PAINEL - RESULTADOS   
 
     def _painel_resultados(self):
         f = self.frame_dir
@@ -404,7 +402,7 @@ class JanelaPrincipal:
             cursor="hand2", padx=6, pady=4
         ).pack(side="left", expand=True, fill="x", padx=2)
 
-        # Menu comparar
+        # Menu compararção
         tk.Button(
             f, text="Comparar todos os algoritmos",
             command=self._comparar,
@@ -429,7 +427,7 @@ class JanelaPrincipal:
         )
 
     
-    # LOGICA DE CONTROLE    
+    # LOGICA DE CONTROLE 
 
     def _on_tipo_ambiente(self):
         tipo = self.var_tipo_ambiente.get()
@@ -462,7 +460,7 @@ class JanelaPrincipal:
         self._log_append("Andar '" + nome.strip() + "' adicionado.")
 
     def _adicionar_area_selecionada(self):
-        # Descobre o tipo interno a partir do label selecionado
+        # Descobre o tipo interno a partir da seleção
         label = self.var_tipo_area.get()
         tipo  = next((k for k, v in LABEL_TIPOS.items() if v == label), label.lower())
         self._adicionar_area(tipo)
@@ -583,7 +581,7 @@ class JanelaPrincipal:
                 f"  Comparações  : {dados['comparacoes']}\n"
             )
 
-        # aqui pegamos nome e dados juntos
+        # nome e dados juntos
         melhor_nome, melhor_dados = min(resultados.items(), key=lambda kv: kv[1]["tamanho"])
 
         txt = (
