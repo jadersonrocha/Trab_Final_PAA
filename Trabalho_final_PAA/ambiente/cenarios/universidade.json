@@ -1,0 +1,27 @@
+{
+  "andares": [
+    {
+      "nome": "Térreo",
+      "areas": [
+        { "nome": "Entrada",      "tipo": "area_aberta",  "x": 0,   "y": 0,   "largura": 300, "altura": 80  },
+        { "nome": "Biblioteca",   "tipo": "sala",          "x": 0,   "y": 80,  "largura": 150, "altura": 120 },
+        { "nome": "Laboratorio1", "tipo": "laboratorio",   "x": 150, "y": 80,  "largura": 150, "altura": 120 },
+        { "nome": "Corredor_T",   "tipo": "corredor",      "x": 0,   "y": 200, "largura": 300, "altura": 50  },
+        { "nome": "Cantina",      "tipo": "sala",          "x": 0,   "y": 250, "largura": 150, "altura": 100 },
+        { "nome": "Secretaria",   "tipo": "sala",          "x": 150, "y": 250, "largura": 150, "altura": 100 },
+        { "nome": "Escada_U1",    "tipo": "escada",        "x": 300, "y": 0,   "largura": 50,  "altura": 350 }
+      ]
+    },
+    {
+      "nome": "Primeiro Andar",
+      "areas": [
+        { "nome": "Sala_A101",    "tipo": "sala",          "x": 0,   "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Sala_A102",    "tipo": "sala",          "x": 100, "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Sala_A103",    "tipo": "sala",          "x": 200, "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Laboratorio2", "tipo": "laboratorio",   "x": 0,   "y": 100, "largura": 200, "altura": 150 },
+        { "nome": "Corredor_1A",  "tipo": "corredor",      "x": 0,   "y": 250, "largura": 300, "altura": 50  },
+        { "nome": "Escada_U2",    "tipo": "escada",        "x": 300, "y": 0,   "largura": 50,  "altura": 300 }
+      ]
+    }
+  ]
+}

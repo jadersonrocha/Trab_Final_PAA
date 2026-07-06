@@ -1,0 +1,70 @@
+{
+  "andares": [
+    {
+      "nome": "Andar 1",
+      "areas": [
+        { "nome": "Apto101", "tipo": "apartamento", "x": 0,   "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Apto102", "tipo": "apartamento", "x": 100, "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Apto103", "tipo": "apartamento", "x": 0,   "y": 100, "largura": 100, "altura": 100 },
+        { "nome": "Apto104", "tipo": "apartamento", "x": 100, "y": 100, "largura": 100, "altura": 100 },
+        { "nome": "Corredor1", "tipo": "corredor",  "x": 0,   "y": 200, "largura": 200, "altura": 50  },
+        { "nome": "Escada1",   "tipo": "escada",    "x": 200, "y": 0,   "largura": 50,  "altura": 250 }
+      ]
+    },
+    {
+      "nome": "Andar 2",
+      "areas": [
+        { "nome": "Apto201", "tipo": "apartamento", "x": 0,   "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Apto202", "tipo": "apartamento", "x": 100, "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Apto203", "tipo": "apartamento", "x": 0,   "y": 100, "largura": 100, "altura": 100 },
+        { "nome": "Apto204", "tipo": "apartamento", "x": 100, "y": 100, "largura": 100, "altura": 100 },
+        { "nome": "Corredor2", "tipo": "corredor",  "x": 0,   "y": 200, "largura": 200, "altura": 50  },
+        { "nome": "Escada2",   "tipo": "escada",    "x": 200, "y": 0,   "largura": 50,  "altura": 250 }
+      ]
+    },
+    {
+      "nome": "Andar 3",
+      "areas": [
+        { "nome": "Apto301", "tipo": "apartamento", "x": 0,   "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Apto302", "tipo": "apartamento", "x": 100, "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Apto303", "tipo": "apartamento", "x": 0,   "y": 100, "largura": 100, "altura": 100 },
+        { "nome": "Apto304", "tipo": "apartamento", "x": 100, "y": 100, "largura": 100, "altura": 100 },
+        { "nome": "Corredor3", "tipo": "corredor",  "x": 0,   "y": 200, "largura": 200, "altura": 50  },
+        { "nome": "Escada3",   "tipo": "escada",    "x": 200, "y": 0,   "largura": 50,  "altura": 250 }
+      ]
+    },
+     {
+      "nome": "Andar 4",
+      "areas": [
+        { "nome": "Apto401", "tipo": "apartamento", "x": 0,   "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Apto402", "tipo": "apartamento", "x": 0, "y": 100,   "largura": 100, "altura": 100 },
+        { "nome": "Apto403", "tipo": "apartamento", "x": 0,   "y": 200, "largura": 100, "altura": 100 },
+        { "nome": "Apto404", "tipo": "apartamento", "x": 100, "y": 200, "largura": 100, "altura": 100 },
+        { "nome": "Corredor4", "tipo": "corredor",  "x": 0,   "y": 300, "largura": 200, "altura": 50  },
+        { "nome": "Escada4",   "tipo": "escada",    "x": 200, "y": 0,   "largura": 50,  "altura": 250 }
+      ]
+    },
+    {
+      "nome": "Andar 5",
+      "areas": [
+        { "nome": "Apto501", "tipo": "apartamento", "x": 0,   "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Apto502", "tipo": "apartamento", "x": 100, "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Apto503", "tipo": "apartamento", "x": 0,   "y": 100, "largura": 100, "altura": 100 },
+        { "nome": "Apto504", "tipo": "apartamento", "x": 100, "y": 100, "largura": 100, "altura": 100 },
+        { "nome": "Corredor5", "tipo": "corredor",  "x": 0,   "y": 200, "largura": 200, "altura": 50  },
+        { "nome": "Escada5",   "tipo": "escada",    "x": 200, "y": 0,   "largura": 50,  "altura": 250 }
+      ]
+    },
+    {
+      "nome": "Andar 6",
+      "areas": [
+        { "nome": "Apto601", "tipo": "apartamento", "x": 0,   "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Apto602", "tipo": "apartamento", "x": 100, "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Apto603", "tipo": "apartamento", "x": 0,   "y": 100, "largura": 100, "altura": 100 },
+        { "nome": "Apto604", "tipo": "apartamento", "x": 100, "y": 100, "largura": 100, "altura": 100 },
+        { "nome": "Corredor6", "tipo": "corredor",  "x": 0,   "y": 200, "largura": 200, "altura": 50  },
+        { "nome": "Escada6",   "tipo": "escada",    "x": 200, "y": 0,   "largura": 50,  "altura": 250 }
+      ]
+    }
+  ]
+}

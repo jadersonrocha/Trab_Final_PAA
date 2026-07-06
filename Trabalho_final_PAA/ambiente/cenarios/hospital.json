@@ -1,0 +1,38 @@
+{
+  "andares": [
+    {
+      "nome": "Térreo",
+      "areas": [
+        { "nome": "Recepcao",       "tipo": "area_aberta",  "x": 0,   "y": 0,   "largura": 200, "altura": 80  },
+        { "nome": "Pronto_Socorro",  "tipo": "sala",          "x": 0,   "y": 80,  "largura": 200, "altura": 120 },
+        { "nome": "Farmacia",        "tipo": "sala",          "x": 200, "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Corredor_H0",     "tipo": "corredor",      "x": 0,   "y": 200, "largura": 300, "altura": 50  },
+        { "nome": "Raio_X",          "tipo": "laboratorio",   "x": 200, "y": 100, "largura": 100, "altura": 150 },
+        { "nome": "Escada_H1",       "tipo": "escada",        "x": 300, "y": 0,   "largura": 50,  "altura": 250 }
+      ]
+    },
+    {
+      "nome": "Primeiro Andar",
+      "areas": [
+        { "nome": "Quarto_H101",     "tipo": "sala",          "x": 0,   "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Quarto_H102",     "tipo": "sala",          "x": 100, "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Quarto_H103",     "tipo": "sala",          "x": 200, "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "UTI",             "tipo": "sala",          "x": 0,   "y": 100, "largura": 200, "altura": 150 },
+        { "nome": "Corredor_H1",     "tipo": "corredor",      "x": 0,   "y": 250, "largura": 300, "altura": 50  },
+        { "nome": "Escada_H2",       "tipo": "escada",        "x": 300, "y": 0,   "largura": 50,  "altura": 300 }
+      ]
+    },
+    {
+      "nome": "Segundo Andar",
+      "areas": [
+        { "nome": "Quarto_H201",     "tipo": "sala",          "x": 0,   "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Quarto_H202",     "tipo": "sala",          "x": 100, "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "Quarto_H203",     "tipo": "sala",          "x": 200, "y": 0,   "largura": 100, "altura": 100 },
+        { "nome": "UTI II",          "tipo": "sala",          "x": 0,   "y": 100, "largura": 200, "altura": 150 },
+        { "nome": "Corredor_H3",     "tipo": "corredor",      "x": 0,   "y": 250, "largura": 300, "altura": 50  },
+        { "nome": "Escada_H3",       "tipo": "escada",        "x": 300, "y": 0,   "largura": 50,  "altura": 300 },
+        { "nome": "Hotelaria",       "tipo": "hotelaria",     "x": 500, "y": 0,   "largura": 100,  "altura": 200 }
+      ]
+    }
+  ]
+}

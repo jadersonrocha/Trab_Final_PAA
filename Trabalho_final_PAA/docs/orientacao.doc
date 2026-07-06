@@ -1,0 +1,496 @@
+# Documentacao do Projeto
+
+## 1. Visao geral
+
+Este projeto implementa uma ferramenta para estudar a instalacao de roteadores Wi-Fi em ambientes representados por grafos. Cada ambiente fisico, como sala, corredor, apartamento, laboratorio ou area aberta, vira um vertice. Duas areas recebem uma aresta quando um roteador instalado em uma delas consegue cobrir a outra, considerando distancia fisica e atenuacao do sinal.
+
+O objetivo computacional e encontrar um conjunto dominante no grafo: um subconjunto de vertices onde serao instalados roteadores, de forma que todos os vertices estejam cobertos diretamente ou por algum vizinho.
+
+Em termos praticos:
+
+        - Vertice: ambiente onde um roteador pode ser instalado.
+        - Aresta: possibilidade de cobertura entre dois ambientes.
+        - Peso da aresta: distancia efetiva do sinal, em metros.
+        - Conjunto dominante: conjunto de ambientes escolhidos para receber roteadores.
+
+
+
+## 2. Como executar
+
+Na pasta `Trabalho_final_PAA`, execute:
+python main.py
+
+
+Dependencias usadas pelo projeto:
+
+        - `tkinter`: interface desktop.
+        - `networkx`: manipulacao e layout do grafo.
+        - `matplotlib`: exibicao 2D do grafo.
+        - `plotly`: visualizacao 3D.
+        - `scipy` 
+
+## 3. Modelagem dos dados
+
+### Ambiente
+
+Arquivo: `models/ambiente.py`
+
+Representa o ambiente completo, por exemplo um hospital, predio ou universidade. 
+Ele contem uma lista de andares.
+
+Principais atributos:
+        - `nome`: nome do ambiente.
+        - `andares`: lista de objetos `Andar`.
+
+### Andar
+
+Arquivo: `models/andar.py`
+
+Representa um andar do ambiente. Cada andar contem varias areas.
+
+Principais atributos:
+
+        - `nome`: nome do andar.
+        - `areas`: lista de objetos `Area`.
+
+### Area
+
+Arquivo: `models/area.py`
+
+Representa um comodo ou regiao fisica.
+
+Principais atributos:
+
+- `nome`: identificador da area.
+- `tipo`: tipo do ambiente, como `sala`, `corredor`, `apartamento`, `laboratorio`, `escada`, `elevador` ou `area_aberta`.
+- `x`, `y`: coordenadas da area no plano.
+- `largura`, `altura`: dimensoes da area.
+- `roteador`: campo opcional para associar um roteador, embora a decisao principal seja feita pelos algoritmos sobre o grafo.
+
+## 4. Cenarios JSON
+
+Os cenarios ficam em `ambiente/cenarios/`.
+
+Cada arquivo JSON descreve um ambiente com a estrutura abaixo:
+
+        ```json
+        {
+        "andares": [
+        {
+        "nome": "Terreo",
+        "areas": [
+                {
+                "nome": "Recepcao",
+                "tipo": "sala",
+                "x": 0,
+                "y": 0,
+                "largura": 100,
+                "altura": 80
+                }
+        ]
+        }
+        ]
+        }
+        ```
+
+O carregamento e feito por `services/ambiente_services.py`, que transforma o JSON em objetos `Ambiente`, `Andar` e `Area`.
+
+## 5. Conversao de ambiente para grafo
+
+Arquivo: `grafico/conversor.py`
+
+A funcao principal e:
+
+```python
+converter_ambiente_para_grafo(ambiente, alcance=15.0)
+```
+
+Ela cria um grafo de cobertura a partir do ambiente carregado.
+
+O processo e:
+        1. Todas as areas viram vertices.
+        2. Para cada par de areas, o sistema calcula a distancia entre os centros.
+        3. A distancia em unidades do JSON e convertida para metros.
+        4. Soma-se uma atenuacao conforme os tipos das areas.
+        5. Se a distancia efetiva for menor ou igual ao alcance do roteador, uma aresta e criada.
+
+Formula usada:
+distancia_efetiva = distancia_fisica_em_metros + atenuacao_em_metros
+
+
+Exemplo:       
+        distancia fisica = 5 m
+        atenuacao = 3 m
+        distancia efetiva = 8 m
+
+        Se alcance = 15 m, entao existe cobertura.
+      
+
+### Regras entre andares
+
+Areas de andares diferentes so podem ser conectadas quando ambas sao do tipo `escada` ou `elevador`. 
+Isso evita que salas de andares diferentes sejam conectadas diretamente sem uma ligacao vertical.
+
+Adicionado para garantir que o grafo represente corretamente as restrições fisicas o ambiente real, evitando otimas soluções son papel
+porem impossivel de serem aplicadas.
+
+## 6. Pesos e atenuacao
+
+Arquivo: `grafico/pesos.py`
+
+Constantes principais:
+
+```python
+ESCALA_M = 0.05
+ATENUACAO_PADRAO_M = 7
+```
+
+Isso significa que 1 unidade de coordenada equivale a 0.05 metro.
+
+A tabela `ATENUACAO_METROS` define a perda de sinal entre tipos de ambiente. Alguns exemplos:
+
+- Corredor para corredor: `0 m`
+- Corredor para sala: `3 m`
+- Sala para sala: `7 m`
+- Apartamento para apartamento: `15 m`
+- Laboratorio para laboratorio: `12 m`
+
+Quando uma combinacao nao esta na tabela, o sistema usa `ATENUACAO_PADRAO_M`.
+
+## 7. Estrutura do grafo
+
+Arquivo: `grafico/grafo.py`
+
+O grafo e nao direcionado e ponderado. Internamente, usa uma lista de adjacencia:
+
+```python
+{
+  "Sala 1": {"Corredor": 8.5},
+  "Corredor": {"Sala 1": 8.5, "Sala 2": 7.2}
+}
+```
+
+Principais operacoes:
+
+- `adicionar_vertice(nome)`
+- `adicionar_aresta(origem, destino, peso)`
+- `vertices()`
+- `arestas()`
+- `vizinhos(nome)`
+- `grau(nome)`
+- `peso_aresta(origem, destino)`
+
+## 8. Cobertura
+
+Arquivo: `algoritmos/utils/cobertura.py`
+
+A cobertura de um vertice e o proprio vertice mais todos os seus vizinhos:
+
+```text
+cobertura(v) = {v} U vizinhos(v)
+```
+
+Funcoes principais:
+
+- `calcular_cobertura(vertice, grafo)`: retorna o conjunto coberto por um roteador naquele vertice.
+- `centralidade(vertice, grafo)`: calcula uma centralidade simples baseada no grau.
+- `score(vertice, grafo)`: combina quantidade de vertices cobertos e centralidade.
+- `todos_cobertos(conjunto, grafo)`: verifica se o conjunto domina todo o grafo.
+- `cobertura_detalhada(conjunto, grafo)`: informa quem cobre cada vertice.
+
+## 9. Algoritmo guloso
+
+Arquivo: `algoritmos/baseline/dominante_guloso.py`
+
+O algoritmo guloso constroi uma solucao escolhendo, a cada passo, o vertice que cobre mais vertices ainda nao cobertos.
+
+Fluxo:
+1. Comeca com todos os vertices nao cobertos.
+2. Calcula, para cada candidato, quantos vertices novos ele cobre.
+3. Escolhe o melhor candidato.
+4. Adiciona o candidato ao conjunto dominante.
+5. Remove da lista de pendentes os vertices que passaram a estar cobertos.
+6. Repete ate cobrir todo o grafo.
+
+O desempate usa o `score`, que favorece vertices com maior cobertura geral e maior centralidade.
+
+Vantagem:
+        - Rapido.
+        - Simples.
+        - Bom como solucao inicial.
+
+Limite:
+        - Nao garante a menor quantidade possivel de roteadores.
+
+## 10. Forca bruta
+
+Arquivo: `algoritmos/baseline/dominante_guloso.py`
+
+A funcao `dominante_forca_bruta` testa todas as combinacoes de vertices em ordem crescente de tamanho.
+
+Ela encontra a solucao minima exata, mas o custo cresce muito rapido:
+
+```text
+O(2^n)
+```
+
+Por isso, serve apenas para grafos pequenos ou para comparacao em testes.
+
+## 11. Busca local
+
+Arquivo: `algoritmos/heuristica/busca_local.py`
+
+A busca local recebe uma solucao inicial e tenta melhora-la removendo roteadores redundantes.
+
+Fluxo:
+        1. Recebe um conjunto dominante inicial.
+        2. Ordena os roteadores candidatos por grau.
+        3. Tenta remover um roteador.
+        4. Verifica se o restante ainda cobre todo o grafo.
+        5. Se continuar cobrindo, a remocao e mantida.
+        6. Repete ate nao existir mais melhoria.
+
+Essa heuristica e util depois do guloso, porque o guloso pode adicionar vertices que depois se tornam redundantes.
+
+## 12. Metaheuristica GRASP
+
+Arquivo: `algoritmos/metaheuristica/grasp.py`
+
+GRASP - (Greedy Randomized Adaptive Search Procedure.)
+
+O GRASP tenta encontrar um conjunto dominante pequeno combinando duas ideias:
+
+- construcao gulosa randomizada;
+- melhoria por busca local.
+
+Ele nao garante a solucao otima, mas costuma encontrar solucoes melhores que um guloso puro em muitos cenarios, 
+porque explora varias solucoes iniciais diferentes.
+
+### 12.1 Funcao principal
+
+grasp(grafo, iteracoes=20, alpha=0.3, seed=42)
+
+
+Parametros:
+        - `grafo`: grafo de cobertura.
+        - `iteracoes`: quantidade de tentativas independentes.
+        - `alpha`: controla o quanto a fase construtiva sera gulosa ou aleatoria.
+        - `seed`: semente para tornar os resultados reprodutiveis.
+
+Retorno:
+        - Um conjunto de vertices onde os roteadores devem ser instalados.
+
+### 12.2 Fase de construcao
+Funcao:
+        fase_construcao(grafo, alpha=0.3, seed=None)
+
+Essa fase constroi uma solucao inicial.
+
+Passo a passo:
+        1. Comeca com todos os vertices ainda nao cobertos.
+        2. Monta a lista de candidatos, removendo os vertices ja escolhidos.
+        3. Para cada candidato, calcula:
+        - quantos vertices ainda nao cobertos ele passaria a cobrir;
+        - seu `score`.
+        4. Encontra a maior e a menor nota de cobertura.
+        5. Calcula um limite usando `alpha`.
+        6. Cria uma lista restrita de candidatos.
+        7. Sorteia um vertice dentro dessa lista restrita.
+        8. Adiciona o vertice ao conjunto.
+        9. Atualiza os vertices cobertos.
+        10. Repete ate todos os vertices estarem cobertos.
+
+### 12.3 Lista Restrita de Candidatos
+
+A lista restrita de candidatos, tambem chamada LRC, e o ponto central do GRASP.
+Em vez de sempre escolher o melhor vertice, o algoritmo cria uma lista com candidatos bons o bastante:
+
+limite_cobertura = maior[0] - alpha * (maior[0] - menor[0])
+
+Depois entram na lista os vertices cuja cobertura seja maior ou igual a esse limite.
+
+Interpretacao do `alpha`:
+        - `alpha = 0.0`: comportamento mais guloso, a lista tende a conter apenas os melhores.
+        - `alpha` maior: mais candidatos entram na lista, aumentando a diversidade.
+        - `alpha = 0.3`: equilibrio entre qualidade e aleatoriedade.
+
+O LRC considera principalmente a quantidade de vertices ainda nao cobertos. 
+O `score` e calculado e fica disponivel na nota, mas o filtro principal usa o primeiro componente: nova cobertura.
+
+### 12.4 Sorteio controlado
+
+Depois de montar a LRC, o algoritmo escolhe um candidato aleatoriamente:
+
+escolhido = rng.choice(lista_restrita or candidatos)
+
+Isso evita que todas as iteracoes produzam a mesma solucao. A cada repeticao, o GRASP pode seguir um caminho diferente.
+
+### 12.5 Fase de busca local
+
+Funcao:
+fase_busca_local(grafo, solucao)
+
+Depois que uma solução é construida, a busca local tenta remover roteadores desnecessarios.
+
+Passo a passo:
+        1. Recebe a solucao criada pela fase construtiva.
+        2. Ordena os roteadores pelo grau.
+        3. Tenta remover um roteador por vez.
+        4. Verifica se o conjunto restante ainda cobre todo o grafo.
+        5. Se a cobertura continuar completa, a remocao e mantida.
+        6. O processo reinicia, porque a solucao mudou.
+        7. Para quando nenhuma remocao melhora a solucao.
+
+### 12.6 Repetição e escolha da melhor solução
+
+A funcao `grasp` repete a construcao e a busca local varias vezes:
+
+for indice in range(iteracoes):
+    seed_iteracao = seed + indice
+    candidata = fase_construcao(...)
+    candidata = fase_busca_local(...)
+
+
+Ao final de cada iteracao, compara o tamanho da solucao candidata com a melhor solucao ja encontrada.
+
+Se a candidata usar menos roteadores, ela passa a ser a melhor.
+
+### 12.7 Exemplo conceitual
+
+Suponha que o grafo tenha 10 ambientes.
+
+Na primeira iteracao, o GRASP pode escolher:
+{Corredor, Sala 3, Laboratorio}
+
+Na segunda:
+{Recepcao, Corredor, Sala 5}
+
+Na terceira:
+{Corredor, Escada}
+
+
+Se a terceira solucao cobre todos os vertices com apenas 2 roteadores, ela passa a ser a melhor.
+
+### 12.8 Por que GRASP e util aqui
+
+O problema do conjunto dominante e combinatorio. Testar todas as combinacoes pode ser inviavel para muitos vertices.
+
+O GRASP ajuda porque:
+
+- não fica preso a uma unica decisão gulosa;
+- gera soluções diferentes;
+- melhora cada solução com busca local;
+- mantem baixo custo computacional em comparacao com forca bruta.
+
+## 13. Interface grafica
+
+Arquivo: `interface/janela_principal.py`
+
+A interface permite:
+        - escolher um cenario pronto;
+        - criar um ambiente manualmente;
+        - adicionar andares;
+        - adicionar areas;
+        - configurar o alcance do roteador;
+        - converter o ambiente para grafo;
+        - executar algoritmo guloso;
+        - executar busca local;
+        - executar GRASP;
+        - comparar algoritmos;
+        - visualizar o ambiente em 3D.
+
+### Exibicao do grafo
+
+O grafo 2D usa NetworkX e Matplotlib.
+
+O layout tenta usar `kamada_kawai_layout`. 
+Caso a dependencia necessaria nao esteja disponivel, usa `spring_layout`.
+
+
+## 14. Visualizacao 3D
+
+Arquivo: `interface/visualizacao_3d.py`
+
+A visualização 3D usa Plotly.
+
+Cada area e desenhada como um bloco tridimensional. Os andares sao empilhados no eixo Z. 
+Quando ha roteadores selecionados, eles aparecem como marcadores vermelhos acima das areas correspondentes.
+
+A visualização ajuda a entender a distribuição fisica das areas, enquanto o grafo 2D ajuda a entender a relacao de cobertura.
+
+## 15. Fluxo completo do sistema
+
+O fluxo principal é:
+JSON do cenario
+  -> AmbienteService
+  -> objetos Ambiente, Andar e Area
+  -> converter_ambiente_para_grafo
+  -> Grafo ponderado de cobertura
+  -> algoritmos de conjunto dominante
+  -> resultado na interface
+
+
+Em mais detalhes:
+        1. O usuario seleciona ou cria um ambiente.
+        2. O sistema monta os objetos do modelo.
+        3. O usuario define o alcance do roteador.
+        4. O conversor calcula quais areas se cobrem.
+        5. O grafo e exibido.
+        6. O usuario executa um algoritmo.
+        7. A solucao indica em quais vertices instalar roteadores.
+        8. A interface mostra cobertura, quantidade de roteadores e detalhes.
+
+## 16. Comparação dos algoritmos
+
+### Guloso
+Bom para uma resposta rapida.
+
+Caracteristicas:
+
+- deterministico;
+- simples;
+- rapido;
+- pode escolher roteadores redundantes.
+
+### Busca local
+
+Boa para melhorar uma solucao ja existente.
+
+Caracteristicas:
+
+- remove redundancias;
+- depende da solucao inicial;
+- nao explora muitas alternativas.
+
+### GRASP
+
+Boa opcao quando se quer diversificar a busca.
+
+Caracteristicas:
+- combina guloso e aleatoriedade;
+- executa busca local em cada solucao;
+- pode encontrar solucoes melhores;
+
+
+### Forca bruta
+
+Boa apenas para instancias pequenas.
+
+Caracteristicas:
+
+- encontra o otimo;
+- custo exponencial;
+- inviavel para grafos maiores.
+
+
+
+## 20. Resumo tecnico
+
+O projeto resolve uma versao aplicada do problema do conjunto dominante. 
+O ambiente é convertido em um grafo de cobertura, onde os vertices representam areas 
+e as arestas representam alcance de sinal. 
+Depois, algoritmos aproximados escolhem um conjunto pequeno de vertices para instalar roteadores.
+
+O GRASP é a estrategia mais sofisticada do projeto: 
+ele cria varias soluções parcialmente aleatorias, melhora cada uma por busca local e retorna a menor encontrada. 
+Essa abordagem equilibra velocidade, qualidade da solução e exploração de alternativas.
